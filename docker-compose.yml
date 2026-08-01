@@ -1,0 +1,31 @@
+services:
+  bilirss:
+    build: .
+    container_name: bilirss
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-5000}:5000"
+    environment:
+      - BILI_RSS_BASE_URL=${BILI_RSS_BASE_URL:-http://127.0.0.1:5000}
+      # 敏感配置通过项目根目录 .env（已被 .gitignore 忽略）注入，请勿写死进仓库
+      - BRSS_MYSQL_PASSWORD=${BRSS_MYSQL_PASSWORD}
+      - BRSS_DELETE_SECRET_KEY=${BRSS_DELETE_SECRET_KEY}
+      # MySQL 连接（部署到你自己的库时必须设置 BRSS_MYSQL_HOST；端口/用户/库名有默认值）
+      - BRSS_MYSQL_HOST=${BRSS_MYSQL_HOST}
+      - BRSS_MYSQL_PORT=${BRSS_MYSQL_PORT:-23946}
+      - BRSS_MYSQL_USER=${BRSS_MYSQL_USER:-root}
+      - BRSS_MYSQL_DB=${BRSS_MYSQL_DB:-brss}
+      - TZ=Asia/Shanghai
+    volumes:
+      # 持久化数据目录（音频、元数据、RSS、数据库）
+      - ./data/audio:/opt/bili-rss/audio
+      - ./data/meta:/opt/bili-rss/meta
+      - ./data/rss:/opt/bili-rss/rss
+      - ./data/cookies:/opt/bili-rss/cookies
+      - ./data/covers:/opt/bili-rss/covers
+      - ./data/db.json:/opt/bili-rss/db.json  # 文件挂载，不是目录
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
