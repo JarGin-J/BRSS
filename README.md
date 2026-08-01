@@ -257,30 +257,7 @@ python deploy/deploy.py
 
 功能和 EXE 完全一致，但需要本机安装 Python 3.8+ 和 paramiko。
 
-#### 方式三：手动部署
 
-> ⚠️ **此方式描述已过时，仅作历史参考。** 当前服务器实际以 `bili_rss/` Python 包 + gunicorn 运行，并非展平成单文件 `python app.py`。手动部署请直接上传整个 `bili_rss/` 包与 `requirements.txt`、重写 systemd 单元并重启服务（逻辑同方式二），下方 scp 命令的路径已不匹配。
-
-```bash
-# 上传主程序和模板
-scp bili_rss/app.py root@<服务器IP>:/opt/bili-rss/app.py
-scp bili_rss/templates/index.py root@<服务器IP>:/opt/bili-rss/templates_index.py
-scp bili_rss/templates/category.py root@<服务器IP>:/opt/bili-rss/templates_category.py
-
-# 重启服务
-ssh root@<服务器IP> "systemctl restart bilisrs"
-```
-
-#### 运维命令
-
-```bash
-# 查看状态 + 实时日志
-systemctl status bilisrs
-journalctl -u bilisrs -f
-
-# 查看音频占用
-du -sh /opt/bili-rss/audio/
-```
 
 #### 部署文件映射
 
@@ -296,13 +273,13 @@ du -sh /opt/bili-rss/audio/
 
 ```ini
 [BiliRSS Deploy]
-SERVER_HOST = 192.168.124.20    # 服务器 IP
+SERVER_HOST =                   # 服务器 IP
 SERVER_USER = root              # SSH 用户
 SERVER_PORT = 22                # SSH 端口
 SERVER_PASS =                   # SSH 密码（与密钥二选一）
 SSH_KEY_PATH =                  # SSH 密钥路径（与密码二选一）
 APP_PORT = 5000                 # 应用端口
-REPO_URL = https://example.com/your-username/BRSS.git   # Git 仓库地址（示例；当前 deploy.py 直接上传本地文件，git clone 流程已不主用）
+REPO_URL = https://gitee.com/jargin/BRSS   # Git 仓库地址（示例；当前 deploy.py 直接上传本地文件，git clone 流程已不主用）
 REMOTE_BASE = /opt/bili-rss     # 服务器部署路径
 SERVICE_NAME = bilisrs          # systemd 服务名
 ```

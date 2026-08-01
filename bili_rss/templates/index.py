@@ -1015,8 +1015,7 @@ input[type="file"]::file-selector-button:hover { border-color: var(--accent); co
         <strong>BRSS</strong> · RSS 代理系统 <br>
         开发：<a href="https://github.com/JarGin-J" target="_blank">不正经<br></a>
         GitHub：<a href="https://github.com/JarGin-J" target="_blank">github.com/JarGin-J<br></a>
-        邮箱：<a href="mailto:your-email@example.com" target="_blank">your-email@example.com</a>  <!-- 占位符，可改为你的联系邮箱 -->
-      </div>
+        邮箱：<a href="mailto:jiajinol@foxmail.com" target="_blank">jiajinol@foxmail.com</a>       </div>
     </div>
     <div class="footer-right">
       <div class="footer-links">

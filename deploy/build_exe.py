@@ -82,7 +82,7 @@ def create_default_ini():
     if not CONFIG_INI.exists():
         content = '''[BiliRSS Deploy]
 # 服务器连接
-SERVER_HOST = 192.168.124.20
+SERVER_HOST = 
 SERVER_USER = root
 SERVER_PORT = 22
 SERVER_PASS =
@@ -90,7 +90,7 @@ SSH_KEY_PATH =
 
 # 应用配置
 APP_PORT = 5000
-REPO_URL = https://example.com/your/repo.git
+REPO_URL = https://gitee.com/jargin/BRSS
 LOCAL_REPO =
 REMOTE_BASE = /opt/bili-rss
 SERVICE_NAME = bilisrs

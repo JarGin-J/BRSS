@@ -1,6 +1,6 @@
 # BiliRSS 更新日志
 
-## v11 — 2026-07-31（密钥脱敏与部署配置外置）
+## v11 — 2026-08-01（密钥脱敏与部署配置外置）
 
 ### 变更
 - **敏感配置全部改为「环境变量 + 占位符默认值」**：`bili_rss/app.py` 的 `DELETE_SECRET_KEY` 改为读取 `BRSS_DELETE_SECRET_KEY`（默认 `CHANGE_ME_BEFORE_DEPLOY`）；`bili_rss/qr_cookie.py` 的 `MYSQL_PASSWORD` 默认改为占位符（读取 `BRSS_MYSQL_PASSWORD`）。仓库与镜像副本不再含真实密钥
